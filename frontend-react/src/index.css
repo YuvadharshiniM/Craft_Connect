@@ -1,0 +1,313 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+:root{
+  --bg-dark: #0b0b0c;
+  --surface-dark: #0f0f10;
+  --yellow-50: #fff9e6;
+  --yellow-200: #ffefb8;
+  --yellow-400: #ffd24d;
+  --yellow-500: #ffc300;
+  --yellow-600: #e6b000;
+  --accent-text: #f6f4ee; /* main light text */
+  --muted-text: #cfcfcf; /* secondary text */
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  color: var(--accent-text);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom styles from your original CSS */
+.hero {
+  position: relative;
+  background: linear-gradient(90deg, rgba(255,195,0,0.03) 0%, rgba(255,195,0,0.01) 100%), var(--surface-dark);
+  padding: 2.5rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: -30% auto auto -10%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,195,0,0.12), rgba(255,195,0,0.02));
+  filter: blur(8px);
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -18%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 70%, rgba(255,195,0,0.08), rgba(255,195,0,0.01));
+  filter: blur(8px);
+}
+
+.hero h1 { 
+  letter-spacing: .3px; 
+}
+
+.hero h1, .hero h2, .hero h3 { color: var(--accent-text); }
+.hero p, .hero .lead { color: var(--muted-text); }
+
+.hero .stat-pill { 
+  background: rgba(255,195,0,0.12); 
+  color: #0b0b0c;
+  border: 1px solid rgba(255,195,0,0.08); 
+  border-radius: 999px; 
+  padding: .35rem .75rem; 
+}
+
+/* Inputs: make text fields white with dark text for readability */
+.form-control, .form-select, textarea.form-control {
+  background-color: #ffffff !important;
+  color: #0b0b0c !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  box-shadow: none !important;
+}
+.form-control::placeholder, .form-select::placeholder {
+  color: #7a7a7a !important;
+}
+
+/* Home page hero: if used inside .page-bg, show a light container with dark text */
+.page-bg .hero {
+  background: linear-gradient(90deg, rgba(255,250,240,0.98), rgba(255,250,240,0.94));
+  color: #111111;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+}
+.page-bg .hero h1, .page-bg .hero h2, .page-bg .hero h3 { color: #0b0b0c !important; }
+.page-bg .hero p, .page-bg .hero .lead { color: #333333 !important; }
+.page-bg .hero .stat-pill { background: rgba(255,195,0,0.14); color: #0b0b0c; }
+
+/* Navbar dropdown: muted items, highlight logout with a lighter color if class present */
+.navbar-pink .dropdown-menu .dropdown-item { color: var(--muted-text) !important; background: transparent; }
+.navbar-pink .dropdown-menu .dropdown-item:hover { color: var(--yellow-500) !important; background: rgba(255,195,0,0.03); }
+.navbar-pink .dropdown-menu .dropdown-item.logout, .navbar-pink .dropdown-menu .dropdown-item#logout { color: var(--yellow-500) !important; font-weight: 700; }
+
+/* Make role label above logout visible */
+.navbar-pink .dropdown-menu .dropdown-header { color: var(--muted-text) !important; background: transparent; font-weight: 600; }
+.navbar-pink .dropdown-menu .dropdown-item small, .navbar-pink .dropdown-menu .dropdown-item .role { color: var(--muted-text) !important; }
+
+/* If any component or section uses a light background, ensure its text is dark */
+.light-bg, .card.light-bg, .page-bg .hero.light-bg { color: #0b0b0c !important; }
+
+.sparkle { 
+  color: var(--yellow-500); 
+  text-shadow: 0 2px 8px rgba(255,195,0,0.16); 
+}
+
+.product-card {
+  border-radius: 12px;
+  transition: transform .28s cubic-bezier(.2,.85,.25,1), box-shadow .28s;
+  margin-bottom: 1.5rem;
+  border: none;
+  background: linear-gradient(180deg, rgba(255,195,0,0.02), rgba(0,0,0,0.04));
+  box-shadow: 0 8px 18px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.12); /* white border to separate from dark bg */
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 44px rgba(0,0,0,0.68);
+}
+
+/* Product card text visibility */
+.product-card .card-title, .product-card h5, .product-card .card-text, .product-card p {
+  color: var(--accent-text) !important; /* light text */
+}
+.product-card .small, .product-card .muted, .product-card .text-muted { color: var(--muted-text) !important; }
+
+/* Empty state messages (cart, orders) */
+.empty-message, .cart-empty, .no-orders, .no-orders-yet, .empty-state {
+  color: var(--muted-text) !important;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Price visibility: target common price selectors inside product cards */
+.product-card .price, .product-card .product-price, .product-card .card-price, .product-card .price-tag, .product-card .badge-price,
+.product-card .fw-semibold, .product-card .fw-bold, .product-card .fw-bolder {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.45);
+}
+
+/* Differentiate text fields from container: stronger border and subtle inner shadow */
+.form-control, .form-select, textarea.form-control {
+  background-color: #ffffff !important;
+  color: #0b0b0c !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12) inset !important;
+  border-radius: .5rem !important;
+}
+
+/* If inputs appear inside a light container (hero), slightly reduce shadow to match */
+.page-bg .hero .form-control, .page-bg .hero .form-select {
+  box-shadow: none !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+}
+
+/* Navbar dropdown role text: make role label white for visibility */
+.navbar-pink .dropdown-menu .dropdown-header { color: #ffffff !important; opacity: 0.9; }
+
+.category-card { 
+  border: none; 
+  border-radius: 16px; 
+  box-shadow: 0 12px 24px rgba(90, 48, 48, 0.06); 
+  transition: transform .25s; 
+}
+
+.category-card:hover { 
+  transform: translateY(-6px); 
+}
+
+.category-icon { 
+  width: 56px; 
+  height: 56px; 
+  display: grid; 
+  place-items: center; 
+  border-radius: 14px; 
+}
+
+/* Pink theme helpers */
+.btn-outline-pink {
+  color: var(--pink-600);
+  border-color: rgba(255,195,0,0.18);
+  background: transparent;
+}
+.btn-outline-pink:hover {
+  background: linear-gradient(90deg, rgba(255,195,0,0.06), rgba(255,195,0,0.03));
+}
+.text-pink { color: var(--pink-600) !important; }
+
+/* Wishlist heart button */
+.wishlist-btn { background: transparent; border: none; padding: 0.2rem 0.35rem; }
+.wishlist-btn .fa-heart { transition: transform .14s ease, color .14s ease; }
+.wishlist-btn[aria-pressed="true"] .fa-heart { transform: scale(1.08); }
+
+/* Make primary buttons pink */
+.btn-primary {
+  background-color: var(--pink-500);
+  border-color: var(--pink-500);
+}
+.btn-primary:hover { background-color: var(--pink-600); border-color: var(--pink-600); }
+
+/* Small UI polish */
+.table thead th { background: linear-gradient(90deg, var(--pink-50), var(--pink-100)); }
+
+/* Navbar and global pink backgrounds */
+.navbar-pink { background: linear-gradient(90deg, var(--pink-500), var(--pink-600)); }
+.navbar-pink .navbar-brand, .navbar-pink .nav-link, .navbar-pink .nav-item .nav-link { color: var(--pink-50) !important; }
+.bg-pink { background: linear-gradient(90deg, var(--pink-400), var(--pink-500)); color: #000; }
+.dropdown-menu { border-radius: 10px; }
+.navbar-pink .dropdown-menu { background: linear-gradient(180deg, #0f0f10, #0b0b0c); color: var(--muted-text); }
+
+/* Full page background image */
+.page-bg {
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1515511232228-0cf5f8c9b14a?auto=format&fit=crop&w=2000&q=80');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+}
+.page-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,11,12,0.6), rgba(11,11,12,0.45));
+  pointer-events: none;
+}
+.page-bg > .container { position: relative; z-index: 2; }
+
+/* Interactive hover helper - will be overridden by theme floating effect below */
+.shake-on-hover { will-change: transform; }
+
+/* ========= BLACK & YELLOW THEME OVERRIDES ========= */
+/* Re-declare pink variables with yellow values so existing classes adapt */
+:root {
+  --pink-50: #fff9e6;
+  --pink-100: #fff5d6;
+  --pink-200: #ffefb8;
+  --pink-300: #ffe680;
+  --pink-400: #ffd24d;
+  --pink-500: #ffc300; /* used as primary */
+  --pink-600: #e6b000;
+  --pink-700: #b38f00;
+  --accent-text: #f6f4ee;
+}
+
+/* Dark background for the whole app */
+body { background-color: #0b0b0c !important; color: var(--accent-text) !important; }
+
+/* Make the page-bg overlay darker and subtler for black theme */
+.page-bg::before { background: linear-gradient(180deg, rgba(11,11,12,0.64), rgba(11,11,12,0.5)); }
+
+/* Navbar: dark with yellow accents */
+.navbar-pink { background: linear-gradient(90deg, #000000, #0b0b0c) !important; }
+.navbar-pink .navbar-brand, .navbar-pink .nav-link, .navbar-pink .nav-item .nav-link { color: var(--pink-50) !important; }
+.navbar-pink .nav-link:hover { color: var(--pink-500) !important; }
+
+/* Primary buttons become yellow */
+.btn-primary { background-color: var(--pink-500) !important; border-color: var(--pink-500) !important; color: #0b0b0c !important; }
+.btn-primary:hover { background-color: var(--pink-600) !important; border-color: var(--pink-600) !important; }
+
+/* Background utilities mapped to yellow variants */
+.bg-pink { background: linear-gradient(90deg, rgba(255,195,0,0.12), rgba(255,195,0,0.08)) !important; color: #000 !important; }
+
+/* Sparkle / highlights use yellow */
+.sparkle { color: var(--pink-500) !important; text-shadow: 0 2px 6px rgba(255,195,0,0.15) !important; }
+
+/* Floating hover (gentle) - replace the previous wave animation visually */
+.shake-on-hover { transition: transform .32s cubic-bezier(.2,.9,.2,1), box-shadow .32s; will-change: transform; }
+.shake-on-hover:hover { transform: translateY(-10px) scale(1.01); box-shadow: 0 24px 44px rgba(0,0,0,0.68); }
+
+/* Admin table visual improvements */
+.admin-table-container { background: linear-gradient(180deg, #fffaf2, #fff6e6); padding: .6rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.32); }
+.admin-table-container .table { background: transparent; border-radius: 8px; overflow: hidden; }
+.admin-table-container .table thead th { background: var(--yellow-500) !important; color: #0b0b0c !important; font-weight: 700; }
+.admin-table-container .table-striped tbody tr:nth-of-type(odd) { background: rgba(0,0,0,0.02); }
+.admin-table-container .table-hover tbody tr:hover { background: rgba(255,195,0,0.04); transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+.admin-table-container .table td, .admin-table-container .table th { vertical-align: middle; color: #111111; }
+
+/* Improve visibility of table small text and badges inside admin */
+.admin-table-container .small, .admin-table-container .text-muted { color: #333333 !important; }
+
+/* Make header row sticky on large screens for better UX */
+.admin-table-container .table thead th { position: sticky; top: 0; z-index: 3; }
+
+/* Subtle badges/tags */
+.badge-yellow { background-color: var(--pink-500); color: #0b0b0c; }
+
+/* Ensure modals and dropdowns read well on dark background */
+.dropdown-menu, .modal-content { background-color: #0f0f10; color: var(--muted-text); border: 1px solid rgba(255,195,0,0.06); }
+
+/* Small helper to ensure icons/links that were blue are yellow now */
+.text-primary, a { color: var(--pink-500) !important; }
+
+/* Keep form inputs readable */
+.form-control, .form-select { background-color: #0f0f10; border: 1px solid rgba(255,195,0,0.06); color: var(--accent-text); }
+
+/* End theme overrides */

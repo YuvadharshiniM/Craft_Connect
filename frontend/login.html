@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Your App</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    .login-container {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    .card {
+      border-radius: 15px;
+      border: none;
+    }
+    .card-header {
+      background-color: #4e73df;
+      color: white;
+      text-align: center;
+      border-radius: 15px 15px 0 0 !important;
+      padding: 1.5rem;
+    }
+    .form-control, .form-select {
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ced4da;
+      transition: all 0.3s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #4e73df;
+      box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+    }
+    .btn-login {
+      background-color: #4e73df;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn-login:hover {
+      background-color: #2e59d9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    .role-selector {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .role-option {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid #e0e0e0;
+      margin: 0 5px;
+    }
+    .role-option.active {
+      border-color: #4e73df;
+      background-color: rgba(78, 115, 223, 0.1);
+    }
+    .role-option i {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #4e73df;
+    }
+    .signup-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .signup-link a {
+      color: #4e73df;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1050;
+    }
+  </style>
+</head>
+<body>
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="login-container">
+      <div class="card shadow-lg">
+        <div class="card-header">
+          <h3 class="m-0"><i class="fas fa-sign-in-alt me-2"></i>Login</h3>
+        </div>
+        <div class="card-body p-4">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="email" class="form-label"><i class="fas fa-envelope me-2"></i>Email</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="password" class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label"><i class="fas fa-user-tag me-2"></i>Select Your Role</label>
+              <div class="role-selector">
+                <div class="role-option" data-role="customer">
+                  <i class="fas fa-shopping-cart"></i>
+                  <div>Customer</div>
+                </div>
+                <div class="role-option" data-role="seller">
+                  <i class="fas fa-store"></i>
+                  <div>Seller</div>
+                </div>
+                <div class="role-option" data-role="admin">
+                  <i class="fas fa-user-shield"></i>
+                  <div>Admin</div>
+                </div>
+              </div>
+              <select class="form-select d-none" id="role" required>
+                <option value="customer" selected>Customer</option>
+                <option value="seller">Seller</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-login btn-primary w-100" id="loginBtn">
+              <span id="loginBtnText">Login</span>
+              <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="signup-link">
+            <p>Don't have an account? <a href="signup.html">Sign up now</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container for notifications -->
+  <div class="toast-container"></div>
+</body>
+<script>
+// Role selector functionality
+const roleOptions = document.querySelectorAll('.role-option');
+const roleSelect = document.getElementById('role');
+
+// Set default selected role
+setActiveRole('customer');
+
+roleOptions.forEach(option => {
+  option.addEventListener('click', () => {
+    const selectedRole = option.getAttribute('data-role');
+    setActiveRole(selectedRole);
+  });
+});
+
+function setActiveRole(role) {
+  // Remove active class from all options
+  roleOptions.forEach(option => {
+    option.classList.remove('active');
+  });
+  
+  // Add active class to selected option
+  const selectedOption = document.querySelector(`.role-option[data-role="${role}"]`);
+  if (selectedOption) {
+    selectedOption.classList.add('active');
+  }
+  
+  // Update hidden select value
+  roleSelect.value = role;
+}
+
+// Password visibility toggle
+const togglePassword = document.getElementById('togglePassword');
+const passwordInput = document.getElementById('password');
+
+togglePassword.addEventListener('click', () => {
+  const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+  passwordInput.setAttribute('type', type);
+  togglePassword.querySelector('i').classList.toggle('fa-eye');
+  togglePassword.querySelector('i').classList.toggle('fa-eye-slash');
+});
+
+// Create toast notification function
+function showToast(message, type = 'danger') {
+  const toastContainer = document.querySelector('.toast-container');
+  
+  const toastEl = document.createElement('div');
+  toastEl.className = `toast align-items-center text-white bg-${type} border-0`;
+  toastEl.setAttribute('role', 'alert');
+  toastEl.setAttribute('aria-live', 'assertive');
+  toastEl.setAttribute('aria-atomic', 'true');
+  
+  const toastBody = document.createElement('div');
+  toastBody.className = 'd-flex';
+  
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'toast-body';
+  messageDiv.textContent = message;
+  
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'btn-close btn-close-white me-2 m-auto';
+  closeButton.setAttribute('data-bs-dismiss', 'toast');
+  closeButton.setAttribute('aria-label', 'Close');
+  
+  toastBody.appendChild(messageDiv);
+  toastBody.appendChild(closeButton);
+  toastEl.appendChild(toastBody);
+  toastContainer.appendChild(toastEl);
+  
+  const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+  toast.show();
+  
+  // Remove toast after it's hidden
+  toastEl.addEventListener('hidden.bs.toast', () => {
+    toastContainer.removeChild(toastEl);
+  });
+}
+
+// Login form submission
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  
+  // Get form values
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value.toLowerCase();
+  
+  // Show loading state
+  const loginBtn = document.getElementById("loginBtn");
+  const loginBtnText = document.getElementById("loginBtnText");
+  const loginSpinner = document.getElementById("loginSpinner");
+  
+  loginBtn.disabled = true;
+  loginBtnText.textContent = "Logging in...";
+  loginSpinner.classList.remove("d-none");
+
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, role })
+    });
+
+    const contentType = res.headers.get("content-type") || "";
+    let data = null;
+    if (contentType.includes("application/json")) data = await res.json();
+    else data = { message: await res.text() };
+
+    if (res.ok && data?.success) {
+      // Show success message
+      showToast("Login successful! Redirecting...", "success");
+      
+      // persist email & role for pages that read from localStorage
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userRole", data.role || role);
+
+      // Redirect based on role after a short delay with improved transition
+       setTimeout(() => {
+         // Save login timestamp for session tracking
+         localStorage.setItem("loginTimestamp", Date.now());
+         
+         // Create redirect URLs with proper query parameters
+         let redirectUrl = "";
+         
+         if (data.role === "admin") {
+           redirectUrl = "/admin.html?email=" + encodeURIComponent(email) + "&session=" + Date.now();
+           window.location.href = redirectUrl;
+         } 
+         else if (data.role === "customer") {
+           redirectUrl = "/customer.html?email=" + encodeURIComponent(email) + "&session=" + Date.now();
+           window.location.href = redirectUrl;
+         } 
+         else if (data.role === "seller") {
+           redirectUrl = "/seller.html?email=" + encodeURIComponent(email) + "&session=" + Date.now();
+           window.location.href = redirectUrl;
+         } 
+         else {
+           showToast("Login successful but unknown role: " + data.role, "warning");
+           // Fallback to customer page if role is unknown
+           setTimeout(() => {
+             window.location.href = "/customer.html?email=" + encodeURIComponent(email) + "&fallback=true";
+           }, 2000);
+         }
+         
+         // Log the redirect for debugging purposes
+         console.log("Redirecting to: " + redirectUrl);
+       }, 1500);
+    } else {
+      // Show error message
+      showToast(data?.message || `Login failed (status ${res.status})`, "danger");
+      
+      // Reset button state
+      loginBtn.disabled = false;
+      loginBtnText.textContent = "Login";
+      loginSpinner.classList.add("d-none");
+    }
+  } catch (err) {
+    console.error(err);
+    showToast("Network error. Check if the server is running.", "danger");
+    
+    // Reset button state
+    loginBtn.disabled = false;
+    loginBtnText.textContent = "Login";
+    loginSpinner.classList.add("d-none");
+  }
+});
+</script>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</html>
